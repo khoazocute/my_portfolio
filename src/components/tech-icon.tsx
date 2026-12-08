@@ -13,6 +13,7 @@ import {
   siHtml5,
   siJavascript,
   siLanggraph,
+  siModelcontextprotocol,
   siMongodb,
   siMysql,
   siNodedotjs,
@@ -26,9 +27,11 @@ import {
   siPytorch,
   siQdrant,
   siReact,
+  siRedis,
   siScikitlearn,
   siSpringboot,
   siTensorflow,
+  siTypescript,
 } from "simple-icons";
 
 // Logo thương hiệu (simple-icons, CC0). Thêm logo mới: import siTen từ "simple-icons"
@@ -37,6 +40,7 @@ const BRAND: Record<string, { path: string }> = {
   python: siPython,
   java: siOpenjdk,
   javascript: siJavascript,
+  typescript: siTypescript,
   cplusplus: siCplusplus,
   html5: siHtml5,
   fastapi: siFastapi,
@@ -47,6 +51,7 @@ const BRAND: Record<string, { path: string }> = {
   qdrant: siQdrant,
   mysql: siMysql,
   mongodb: siMongodb,
+  redis: siRedis,
   firebase: siFirebase,
   git: siGit,
   github: siGithub,
@@ -62,6 +67,7 @@ const BRAND: Record<string, { path: string }> = {
   pandas: siPandas,
   gemini: siGooglegemini,
   langgraph: siLanggraph,
+  mcp: siModelcontextprotocol,
   crewai: siCrewai,
   claude: siClaude,
 };

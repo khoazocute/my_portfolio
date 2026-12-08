@@ -51,32 +51,90 @@ export const CONTACT = {
   location: "Ho Chi Minh City",
 };
 
-export const SKILLS = [
+// Mỗi nhóm là một hàng, với thẻ công nghệ có icon và thẻ chữ cho các khái niệm.
+export const SKILLS_INTRO =
+  "I use LLM frameworks to build agents, backend frameworks and databases to build applications, and AI coding assistants to support development.";
+
+export type SkillTile = { name: string; icon?: string };
+export type SkillGroup = {
+  category: string;
+  tiles?: SkillTile[];
+  concepts?: string[];
+};
+
+export const SKILLS: SkillGroup[] = [
   {
     category: "AI Agent & LLM Engineering",
-    details:
-      "LLM APIs, Google ADK, Gemini, LangGraph, CrewAI, LlamaIndex, ReAct, MCP, multi-agent systems, prompt engineering, tool calling, RAG (embeddings, chunking, indexing, hybrid search), agent harnesses",
+    tiles: [
+      { name: "Google ADK", icon: "bot" },
+      { name: "LangGraph", icon: "langgraph" },
+      { name: "CrewAI", icon: "crewai" },
+      { name: "LlamaIndex", icon: "layers" },
+      { name: "ReAct", icon: "bot" },
+      { name: "MCP", icon: "mcp" },
+    ],
+    concepts: [
+      "Multi-agent systems",
+      "Prompt engineering",
+      "Tool calling",
+      "RAG pipelines",
+      "Agent harnesses",
+    ],
   },
   {
     category: "Classical ML",
-    details:
-      "Linear Regression, XGBoost, LightGBM, Random Forest, LSTM, time-series forecasting, NumPy, Pandas, Matplotlib/Seaborn, scikit-learn, PyTorch/TensorFlow",
+    tiles: [
+      { name: "Linear Regression", icon: "chart" },
+      { name: "XGBoost", icon: "tree" },
+      { name: "LightGBM", icon: "leaf" },
+      { name: "Random Forest", icon: "tree" },
+      { name: "NumPy", icon: "numpy" },
+      { name: "Pandas", icon: "pandas" },
+      { name: "Matplotlib/Seaborn", icon: "chart" },
+      { name: "scikit-learn", icon: "scikitlearn" },
+      { name: "PyTorch", icon: "pytorch" },
+      { name: "TensorFlow", icon: "tensorflow" },
+    ],
   },
   {
     category: "Programming Languages",
-    details: "Python, Java, JavaScript (ES6+), TypeScript, C++, HTML/CSS",
+    tiles: [
+      { name: "Python", icon: "python" },
+      { name: "Java", icon: "java" },
+      { name: "JavaScript (ES6+)", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "C++", icon: "cplusplus" },
+    ],
   },
   {
     category: "Frameworks/Libraries",
-    details: "FastAPI, Spring Boot, React, Node.js",
+    tiles: [
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "Spring Boot", icon: "springboot" },
+      { name: "React", icon: "react" },
+      { name: "Node.js", icon: "nodejs" },
+    ],
   },
   {
     category: "Databases",
-    details: "PostgreSQL, Qdrant (Vector DB), MySQL, MongoDB, Redis, Firebase Realtime DB",
+    tiles: [
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Qdrant", icon: "qdrant" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "Redis", icon: "redis" },
+    ],
   },
   {
     category: "Tools & Platforms",
-    details: "Git/GitHub, GitLab, Docker, Postman, GitHub Actions, Playwright, pytest, AWS EC2",
+    tiles: [
+      { name: "Git/GitHub", icon: "github" },
+      { name: "GitLab", icon: "gitlab" },
+      { name: "Docker", icon: "docker" },
+      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Playwright", icon: "code" },
+      { name: "AWS EC2", icon: "layers" },
+    ],
   },
 ];
 
@@ -103,18 +161,15 @@ export const EXPERIENCE: Experience[] = [
     team: "AI Agent Team",
     role: "Backend Developer & AI Engineer · Team of 4",
     period: "Jul 2026 – Oct 2026",
-    project: "AI-Powered QA Automation Agent",
+    project: "QA-Agent | AI-Powered Test Automation",
     githubUrl: "https://github.com/khoazocute/automation-testing-agent",
-    tags: ["Python", "Google ADK", "Gemini", "Playwright", "Pytest", "Docker"],
-    metrics: [
-      { value: "6", label: "Tool-enabled agents" },
-      { value: "16", label: "Blocked tool calls" },
-    ],
+    tags: ["Python", "Google ADK", "Gemini", "Playwright", "pytest"],
     highlights: [
-      "Built an execution harness for **6 agents** with step limits, loop detection, tool-call timeouts, and structured logging. Its safeguards blocked **16 tool calls** during a single end-to-end run.",
-      "Designed a multi-agent workflow with Google ADK and Gemini that turns requirements documents into test cases and automated test scripts, with human review checkpoints. Used boundary value analysis and equivalence partitioning to generate positive, negative, and edge cases as structured JSON.",
-      "Built a test script generation agent that uses tool calling to write, validate, and patch Playwright and pytest scripts following the Page Object Model.",
-      "Built an LLM repair loop that checks generated scripts against their test cases using AST analysis and feeds validation errors back to the model for revision.",
+      "Orchestrated a **multi-agent workflow** with Google ADK and Gemini, using tool calls to retrieve project context and generate or edit test code.",
+      "Turned requirements into **human-reviewed test cases** and executable UI and API tests. Linked results to requirements and captured logs, screenshots, and JUnit XML.",
+      "Used **Python AST checks** for test case coverage, assertions, and HTTP status codes, plus pytest --collect-only and bounded LLM repair.",
+      "Built a harness for **six agents** with step limits, loop detection, tool-call timeouts, and structured logs. It blocked **16 tool calls** in one run after the script generator hit its step limit.",
+      "Evaluated agents’ **first tool calls** against expected actions using simulated tool results and workflow context.",
     ],
   },
 ];
@@ -154,16 +209,16 @@ const LAND_LAW_RAG = {
   role: "AI Engineer & Backend Developer",
   images: [
     { src: "/projects/land-law-rag/giao-dien.jpg", caption: "Search interface and legal filters" },
-    { src: "/projects/land-law-rag/hoi-dap.jpg", caption: "Question and answer with an article-level citation" },
+    { src: "/projects/land-law-rag/hoi-dap-thu-hoi-dat.png", caption: "Land recovery answer with article and clause citations" },
   ],
   tags: ["Python", "LlamaIndex", "Qdrant", "BGE-M3", "Ollama", "Gemini", "FastAPI", "Streamlit", "Docker", "Pytest"],
   description:
     "A RAG system that answers questions about Vietnam's Land Law and cites the exact article, clause and point, or declines when the law is silent.",
   highlights: [
-    "Built a custom LlamaIndex retriever over Qdrant using hybrid search (BM25 + BGE-M3 vectors fused with RRF) and exact article lookup, raising Hit@1 from 80.5% to 87.8% and nDCG@4 from 81.9% to 89.3% over vector-only on 120 legal questions (Hit@4 95.1%, Recall@4 91.7%).",
-    "Applied structure-aware chunking along Chương/Điều/Khoản/Điểm with small-to-big retrieval (rank by clause, answer by article) for exact-clause citations.",
-    "Added conversation memory that rewrites follow-up questions with rules plus an LLM fallback, raising follow-up Hit@1 from 33% to 71% across 12 conversations.",
-    "Built a 120-question golden dataset scored with LLM-as-a-judge and a dev/test split (second-judge κ 0.73); failure analysis found over-refusal and missing clarifying questions, which led to prompt behaviour rules.",
+    "Built a custom LlamaIndex retriever over Qdrant using **hybrid search (BM25 + BGE-M3 vectors fused with RRF)** and **exact article lookup**, raising **Hit@1 from 80.5% to 87.8%** and **nDCG@4 from 81.9% to 89.3%** over vector-only on 120 legal questions (Hit@4 95.1%, Recall@4 91.7%).",
+    "Applied **structure-aware chunking** along Chương/Điều/Khoản/Điểm with **small-to-big retrieval** (rank by clause, answer by article) for **exact-clause citations**.",
+    "Added **conversation memory** that rewrites follow-up questions with **rules plus an LLM fallback**, raising **follow-up Hit@1 from 33% to 71%** across long conversations.",
+    "Built a **120-question golden dataset** scored with **LLM-as-a-judge** and a dev/test split (**second-judge κ 0.73**); failure analysis found **over-refusal and missing clarifying questions**, which led to prompt behaviour rules.",
   ],
   metrics: [
     { value: "80.5% → 87.8%", label: "HIT@1 RETRIEVAL" },

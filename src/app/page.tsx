@@ -14,14 +14,15 @@ import { Reveal } from "@/components/reveal";
 import {
   CONTACT,
   EXPERIENCE,
-  EXPERIENCE_LABEL_DETAIL,
   EXPERIENCE_PROJECTS,
   FEATURED_PROJECT,
   HANDS_ON_EXPERIENCE,
   PROFILE,
   SKILLS,
+  SKILLS_INTRO,
   type Metric,
 } from "@/data/portfolio";
+import { TechIcon } from "@/components/tech-icon";
 
 const NAV = [
   { href: "#home", label: "Home" },
@@ -338,7 +339,7 @@ export default function Home() {
         >
           <div className={`${CONTAINER} py-24`}>
             <SectionHeader
-              label={`Experience · ${EXPERIENCE_LABEL_DETAIL}`}
+              label="Experience"
               title="What I’ve worked on."
             />
             <div className="flex flex-col gap-6">
@@ -348,37 +349,6 @@ export default function Home() {
                   <Highlights items={HANDS_ON_EXPERIENCE.highlights} />
                 </article>
               </Reveal>
-              {EXPERIENCE.map((exp) => (
-                <Reveal key={exp.company + exp.project}>
-                  <article className="card card-hover flex flex-col gap-5 p-7 md:p-8">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-xl font-bold">
-                          {exp.company}{" "}
-                          <span className="font-medium text-ink-subtle">
-                            · {exp.team}
-                          </span>
-                        </h3>
-                        <div className="mt-1.5 text-[13px] text-ink-muted">
-                          {exp.role}
-                        </div>
-                      </div>
-                      <span className="label">{exp.period}</span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <span className="text-[15px] font-semibold text-accent">
-                        {exp.project}
-                      </span>
-                      {exp.githubUrl && <GithubLink href={exp.githubUrl} />}
-                    </div>
-
-                    <Highlights items={exp.highlights} />
-                    {exp.metrics && <Metrics items={exp.metrics} />}
-                    <Tags items={exp.tags} />
-                  </article>
-                </Reveal>
-              ))}
               {EXPERIENCE_PROJECTS.map((project) => (
                 <Reveal key={project.id}>
                   <article id={project.id} className="card card-hover flex scroll-mt-24 flex-col gap-6 p-7 md:p-8">
@@ -415,29 +385,84 @@ export default function Home() {
                   </article>
                 </Reveal>
               ))}
+              {EXPERIENCE.map((exp) => (
+                <Reveal key={exp.project}>
+                  <article className="card card-hover flex flex-col gap-5 p-7 md:p-8">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <h3 className="text-xl font-bold">{exp.project}</h3>
+                        {exp.githubUrl && <GithubLink href={exp.githubUrl} />}
+                      </div>
+                      <div className="mt-1.5 text-[13px] text-ink-muted">
+                        {exp.role}
+                      </div>
+                    </div>
+
+                    <Highlights items={exp.highlights} />
+                    {exp.metrics && <Metrics items={exp.metrics} />}
+                    <Tags items={exp.tags} />
+                  </article>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
         {/* SKILLS */}
-        <section id="skills" aria-labelledby="skills-title" className="relative">
+        <section id="skills" className="relative">
           <div className={`${CONTAINER} relative py-24`}>
             <div className="orb top-[40px] left-[-120px] h-[340px] w-[340px] opacity-60 [animation-delay:-5s]" />
 
-            <Reveal className="relative mb-4">
-              <h2 id="skills-title" className="text-[26px] font-bold tracking-tight md:text-[30px]">
-                Skills
-              </h2>
+            <Reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+              <div>
+                <span className="label">Skills</span>
+                <h2 className="mt-4 text-[26px] font-bold tracking-tight md:text-[30px]">
+                  Tools I work with.
+                </h2>
+              </div>
+              <p className="max-w-[520px] text-[14.5px] leading-[1.85] text-ink-muted">
+                {SKILLS_INTRO}
+              </p>
             </Reveal>
 
-            <dl className="skill-table relative">
-              {SKILLS.map(({ category, details }, index) => (
-                <Reveal key={category} delay={index * 70} className="skill-row">
-                  <dt className="skill-row-label">{category}</dt>
-                  <dd className="text-ink-muted">{details}</dd>
+            <div className="skill-table relative">
+              {SKILLS.map((group, index) => (
+                <Reveal key={group.category} delay={index * 70} className="skill-row">
+                  <h3 className="skill-row-label">{group.category}</h3>
+                  <div className="skill-tags">
+                    {group.tiles?.length ? (
+                      <div className="skill-tag-list">
+                        {group.tiles.map((tile, tileIndex) => (
+                          <span
+                            key={tile.name}
+                            className="skill-chip"
+                            style={{ "--i": tileIndex } as React.CSSProperties}
+                          >
+                            <span className="skill-chip-icon">
+                              <TechIcon icon={tile.icon} size={20} />
+                            </span>
+                            {tile.name}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                    {group.concepts?.length ? (
+                      <div className="skill-tag-list">
+                        {group.concepts.map((concept, conceptIndex) => (
+                          <span
+                            key={concept}
+                            className="pill skill-chip-concept"
+                            style={{ "--i": (group.tiles?.length ?? 0) + conceptIndex } as React.CSSProperties}
+                          >
+                            {concept}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
                 </Reveal>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
 
