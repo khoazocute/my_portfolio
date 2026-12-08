@@ -131,6 +131,7 @@ export const SKILLS: SkillGroup[] = [
       { name: "Git/GitHub", icon: "github" },
       { name: "GitLab", icon: "gitlab" },
       { name: "Docker", icon: "docker" },
+      { name: "Linux", icon: "linux" },
       { name: "GitHub Actions", icon: "githubactions" },
       { name: "Playwright", icon: "code" },
       { name: "AWS EC2", icon: "layers" },
