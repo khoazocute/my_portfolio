@@ -266,29 +266,4 @@ export const FEATURED_PROJECT: Project = {
   githubUrl: "https://github.com/khoazocute/booking-clinic-system",
 };
 
-export const EXPERIENCE_PROJECTS: (Project & { id: string })[] = [
-  LAND_LAW_RAG,
-  {
-    id: "personal-ai-agent-assistant",
-    title: "Personal AI Agent Assistant",
-    role: "AI Engineer & Backend Developer",
-    images: [
-      { src: "/projects/ai-agent-assistant/agent-flow.jpg", caption: "Agent Flow — multi-agent workflow" },
-      { src: "/projects/ai-agent-assistant/tong-quan.jpg", caption: "Finances and calendar overview" },
-      { src: "/projects/ai-agent-assistant/chat.jpg", caption: "Chat with the assistant" },
-      { src: "/projects/ai-agent-assistant/chi-tieu.jpg", caption: "Expense tracking and receipt scanning" },
-      { src: "/projects/ai-agent-assistant/agentops.jpg", caption: "AgentOps dashboard" },
-    ],
-    address: "ai-agent-assistant",
-    githubUrl: "https://github.com/khoazocute/ai-agent-assistant",
-    description:
-      "An AI assistant for managing expenses, calendar events, and email through Telegram and the web. It supports text, receipt images, and voice messages.",
-    tags: ["Python", "FastAPI", "Gemini SDK", "PostgreSQL", "React", "TypeScript", "Docker"],
-    highlights: [
-      "Implemented **ReAct** using the Gemini SDK, built a **7-module agent harness**, and added a Supervisor to coordinate **3 agents**.",
-      "Generated JSON Schema from Python type hints, validated tool arguments with **Pydantic**, and encrypted OAuth tokens with **Fernet**. Configured approval rules in YAML to require approval before sending emails or deleting data.",
-      "Streamed tool calls in real time via **FastAPI SSE**, stored parent–child traces with SQLAlchemy, and built step-by-step replay in React. The dashboard shows tool inputs and outputs, success rates, **p50/p95 latency**, and token usage by agent.",
-      "Wrote **42 evaluation scenarios** to verify tool calls and database state. Ran tests against SQLite and PostgreSQL in **GitHub Actions**. All **197 backend tests** passed locally.",
-    ],
-  },
-];
+export const EXPERIENCE_PROJECTS: (Project & { id: string })[] = [LAND_LAW_RAG];
